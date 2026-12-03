@@ -643,6 +643,23 @@ footer.site-foot{position:relative;overflow:hidden;background:var(--cream);color
 .pastor-card h3{margin-top:26px;font-size:24px;font-weight:800;letter-spacing:-.02em}
 .pastor-rule{display:block;width:40px;height:2px;background:var(--apricot);margin:14px 0 12px}
 .pastor-card p{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ember-ink)}
+/* Events page */
+.ev-sub{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.03em;margin-bottom:6px}
+.ev-sub + .events{margin-top:24px}
+.ev-card{grid-template-columns:140px 1fr auto;padding:30px 32px;align-items:center}
+.ev-card .date{display:grid;justify-items:center;text-align:center;gap:2px;padding:18px 10px;border-radius:18px;background:var(--cream)}
+.ev-card .date b{font-size:34px}
+.ev-mon,.ev-yr{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--ember-ink)}
+.ev-yr{color:var(--muted)}
+.ev-body{display:grid;gap:6px}
+.ev-when{justify-self:start;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--ink);color:#fff}
+.ev-card h3{font-size:26px;font-weight:800;letter-spacing:-.025em}
+.ev-range{font-weight:600;color:var(--ink) !important;font-size:16px !important}
+.ev-place{line-height:1.5}
+.ev-place b{color:var(--ink)}
+.ev-acts{display:grid;gap:10px;justify-items:stretch}
+.ev-empty{color:var(--muted);font-size:18px;padding:30px 0}
+@media (max-width:860px){.ev-card{grid-template-columns:1fr}.ev-card .date{justify-self:start;grid-auto-flow:column;align-items:baseline;gap:8px;padding:10px 16px}.ev-acts{grid-auto-flow:column;justify-content:start}}
 /* Footer */
 footer{background:var(--mist);color:var(--muted);font-size:12px;line-height:1.4;padding:28px 0 22px}
 footer .wrap{max-width:980px}
@@ -673,3 +690,7 @@ footer .note{padding-bottom:16px;border-bottom:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
 }
+.form-send{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.form-hint{font-size:13px;color:var(--muted)}
+.notice.ok{background:#e8f7ee;border-color:#9fd9b5;color:#0f5132}
+#visitForm{position:relative}

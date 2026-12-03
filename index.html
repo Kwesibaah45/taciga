@@ -210,11 +210,11 @@
 <section data-view="events" hidden>
   <div class="phead wrap">
     <h1>Events.</h1>
-    <p>District gatherings and assembly events across Georgia.</p>
+    <p>District gatherings, conventions and assembly events.</p>
   </div>
   <div class="section mist">
     <div class="wrap">
-      <p class="notice">These are sample entries to show the layout. Replace them with real dates in the EVENTS list in the page script.</p>
+      <h2 class="ev-sub">Upcoming Events</h2>
       <div class="events" id="eventsList"></div>
     </div>
   </div>
@@ -296,6 +296,7 @@
       <h2 class="headline">Let us know you’re coming.</h2>
       <p class="lede">Send a note and someone from the assembly will reach out.</p>
       <form class="form" id="visitForm" novalidate>
+        <input type="text" name="_honey" id="f-honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="row">
           <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required></div>
           <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
@@ -306,7 +307,7 @@
             <select id="f-assembly" name="assembly"><option>Austell Assembly</option><option>Gwinnett International Assembly</option><option>Not sure yet</option></select></div>
         </div>
         <div class="field"><label for="f-msg">Message or prayer request</label><textarea id="f-msg" name="message"></textarea></div>
-        <div><button class="pill" type="submit">Send</button></div>
+        <div class="form-send"><button class="pill" type="submit">Send</button><span class="form-hint">Your message goes straight to the church. We’ll reply by email or phone.</span></div>
         <p class="notice" id="formNote" hidden></p>
       </form>
     </div>

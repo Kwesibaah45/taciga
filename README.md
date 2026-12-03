@@ -91,6 +91,6 @@ After editing in GitHub, click **Commit changes**. The live site updates within 
 ## Things to finish before launch
 
 - **"Our story" (About page):** still a placeholder. Add the district's history.
-- **"Plan a visit" form:** shows a message but does not send email yet. To make it deliver messages, connect a free form service such as Formspree or Netlify Forms, or replace it with a link to `mailto:apostolicatlantabranch@gmail.com`.
+- **"Plan a visit" form: one-time activation needed.** The form sends messages straight to apostolicatlantabranch@gmail.com through FormSubmit (formsubmit.co, free, no account). After the site is live, submit the form once yourself. FormSubmit emails the church inbox an **activation link**: click it once (check spam if it doesn't arrive). From then on every submission arrives automatically. The setting is `FORM_ENDPOINT` in `assets/js/script.js`.
 - **Events page:** the three events are samples. Replace them in `const EVENTS`.
 - **Zoom passcode:** it is public on the site. Consider turning on the Zoom waiting room.

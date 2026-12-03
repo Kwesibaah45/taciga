@@ -113,7 +113,10 @@ const PHOTOS = [
   { src: "assets/images/gwinnett-church.jpg", album: "Our Church", caption: "Gwinnett International Assembly, 4001 Wetherburn Way NW, Peachtree Corners" },
   { src: "assets/images/district-pastor.jpg", album: "Leadership", caption: "Pastor Gabriel Frimpong, District Pastor" },
   { src: "assets/images/elder-adarkwa.jpg", album: "Leadership", caption: "Elder Samuel Adarkwa, District Presiding Elder" },
-  { src: "assets/images/elder-obo.jpg", album: "Leadership", caption: "Elder William Obo" }
+  { src: "assets/images/elder-obo.jpg", album: "Leadership", caption: "Elder William Obo" },
+  { src: "assets/images/elder-tetteh.jpg", album: "Leadership", caption: "Elder Stephen Tetteh" },
+  { src: "assets/images/elder-g-adarkwa.jpg", album: "Leadership", caption: "Elder George Adarkwa" },
+  { src: "assets/images/elder-nimako.jpg", album: "Leadership", caption: "Elder Kwabena Nimako" }
 ];
 
 const TENETS = [
@@ -145,9 +148,9 @@ const LEADERS = [
   { level: 3, name: "Pastor Gabriel Frimpong",    role: "District Pastor", photo: "assets/images/district-pastor.jpg" },
   { level: 4, name: "Elder Samuel Adarkwa",       role: "District Presiding Elder", photo: "assets/images/elder-adarkwa.jpg" },
   { level: 5, name: "Elder William Obo",          role: "Elder", photo: "assets/images/elder-obo.jpg" },
-  { level: 5, name: "Elder Stephen Tetteh",       role: "Elder" },
-  { level: 5, name: "Elder George Adarkwa", role: "Elder (Retired)" },
-  { level: 5, name: "Elder Kwabena Nimako", role: "Elder (Retired)" }
+  { level: 5, name: "Elder Stephen Tetteh",       role: "Elder", photo: "assets/images/elder-tetteh.jpg" },
+  { level: 5, name: "Elder George Adarkwa", role: "Elder (Retired)", photo: "assets/images/elder-g-adarkwa.jpg" },
+  { level: 5, name: "Elder Kwabena Nimako", role: "Elder (Retired)", photo: "assets/images/elder-nimako.jpg" }
 ];
 
 const CORE_VALUES = [
@@ -181,10 +184,15 @@ const MINISTRIES = [
   { t: "Children’s Ministry",      p: "Teaching children to know and love Jesus from an early age.", i: "kids" }
 ];
 
+// Upcoming events. start/end are dates (YYYY-MM-DD). Past events hide automatically.
 const EVENTS = [
-  { mon: "TBA", day: "—", t: "District Convention",        p: "Both assemblies gather for worship and the Word.", where: "Location to be added" },
-  { mon: "TBA", day: "—", t: "Joint Prayer & Fasting",     p: "A season of prayer for the district.",             where: "Both assemblies" },
-  { mon: "TBA", day: "—", t: "Youth Fellowship Night",     p: "Worship, games and fellowship for young people.",   where: "Location to be added" }
+  {
+    title: "Area B Easter Convention",
+    start: "2027-03-26", end: "2027-03-28",
+    venue: "Sheraton Norfolk Waterside Hotel",
+    address: "777 Waterside Dr, Norfolk, VA 23510",
+    note: "Area B gathers for the Easter Convention."
+  }
 ];
 
 /* ===================================================================== */
@@ -276,12 +284,39 @@ function initialsOf(name){
 document.getElementById("ministriesGrid").innerHTML = MINISTRIES.map(m => `
   <article class="mcard">${ICONS[m.i]}<h3>${m.t}</h3><p>${m.p}</p></article>`).join("");
 
-document.getElementById("eventsList").innerHTML = EVENTS.map(e => `
-  <article class="event">
-    <div class="date">${esc(e.mon)}<b>${esc(e.day)}</b></div>
-    <div><h3>${esc(e.t)} <span class="chip">Sample</span></h3><p>${esc(e.p)} · ${esc(e.where)}</p></div>
-    <a class="pill sm ghost" href="#visit">Details</a>
-  </article>`).join("");
+(function renderEvents(){
+  const MON = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  const d = s => { const [y, m, dd] = s.split("-").map(Number); return new Date(y, m - 1, dd); };
+  const long = x => x.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const list = EVENTS.filter(e => d(e.end || e.start) >= today).sort((a, b) => d(a.start) - d(b.start));
+  const el = document.getElementById("eventsList");
+  if (!list.length){ el.innerHTML = `<p class="ev-empty">New events will be posted here soon.</p>`; return; }
+  el.innerHTML = list.map(e => {
+    const s = d(e.start), f = d(e.end || e.start), multi = +f !== +s;
+    const days = Math.round((s - today) / 864e5);
+    const when = days > 1 ? `In ${days} days` : days === 1 ? "Tomorrow" : days === 0 ? "Today" : "Happening now";
+    const sameMonth = s.getMonth() === f.getMonth();
+    const range = multi ? `${long(s).replace(/, \d{4}$/, "")} – ${long(f)}` : long(s);
+    const ymd = x => x.toISOString().slice(0, 10).replace(/-/g, "");
+    const fEnd = new Date(f); fEnd.setDate(fEnd.getDate() + 1);
+    const gcal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.title)}&dates=${ymd(s)}/${ymd(fEnd)}&location=${encodeURIComponent(e.venue + ", " + e.address)}&details=${encodeURIComponent(e.note || "")}`;
+    const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.venue + ", " + e.address)}`;
+    return `<article class="event ev-card">
+      <div class="date"><span class="ev-mon">${MON[s.getMonth()]}${sameMonth ? "" : "–" + MON[f.getMonth()]}</span><b>${s.getDate()}${multi ? "–" + f.getDate() : ""}</b><span class="ev-yr">${s.getFullYear()}</span></div>
+      <div class="ev-body">
+        <span class="ev-when">${when}</span>
+        <h3>${esc(e.title)}</h3>
+        <p class="ev-range">${esc(range)}</p>
+        <p class="ev-place"><b>${esc(e.venue)}</b><br>${esc(e.address)}</p>
+      </div>
+      <div class="ev-acts">
+        <a class="pill sm" href="${gcal}" target="_blank" rel="noopener">Add to calendar</a>
+        <a class="pill sm ghost" href="${maps}" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </article>`;
+  }).join("");
+})();
 
 /* --- Zoom join block (Bible Study) --- */
 function zoomBlock(){
@@ -394,14 +429,46 @@ function route(){
 window.addEventListener("hashchange", route);
 
 /* --- Visit form (not connected to email yet) --- */
-document.getElementById("visitForm").addEventListener("submit", e => {
+const CHURCH_EMAIL = "apostolicatlantabranch@gmail.com";
+// Form delivery via FormSubmit (formsubmit.co): free, no account. The very first
+// submission sends a one-time activation email to CHURCH_EMAIL; click the link in it once.
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CHURCH_EMAIL}`;
+document.getElementById("visitForm").addEventListener("submit", async e => {
   e.preventDefault();
+  const form = e.currentTarget, btn = form.querySelector('button[type="submit"]');
+  const v = id => document.getElementById(id).value.trim();
   const note = document.getElementById("formNote");
-  const name = document.getElementById("f-name").value.trim();
-  const email = document.getElementById("f-email").value.trim();
-  note.hidden = false;
-  if (!name || !email) { note.textContent = "Please add your name and email so we can reach you."; return; }
-  note.textContent = `Thanks, ${name}. This form is a preview and isn’t connected to an inbox yet, so your message was not sent. Once the site goes live it will reach the assembly you chose.`;
+  const name = v("f-name"), email = v("f-email"), phone = v("f-phone"), assembly = v("f-assembly"), msg = v("f-msg");
+  note.hidden = false; note.className = "notice";
+  if (!name || !email){ note.textContent = "Please add your name and email so we can reach you."; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ note.textContent = "Please check your email address."; return; }
+  if (v("f-honey")) return; // spam bot
+  btn.disabled = true; btn.textContent = "Sending…";
+  note.textContent = "Sending your message…";
+  try {
+    const res = await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        _subject: `Plan a visit: ${name} (${assembly})`,
+        _template: "table",
+        _captcha: "false",
+        _replyto: email,
+        Name: name, Email: email, Phone: phone || "Not given", Assembly: assembly,
+        Message: msg || "(none)"
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || String(data.success) !== "true") throw new Error(data.message || "Send failed");
+    form.reset();
+    note.className = "notice ok";
+    note.innerHTML = `Thank you, ${esc(name)}! Your message has been sent. Someone from ${esc(assembly === "Not sure yet" ? "the church" : assembly)} will be in touch soon.`;
+  } catch (err) {
+    note.className = "notice";
+    note.innerHTML = `Sorry, we couldn’t send your message right now. Please try again, or email us at <a href="mailto:${CHURCH_EMAIL}">${CHURCH_EMAIL}</a> or call 571-409-8322.`;
+  } finally {
+    btn.disabled = false; btn.textContent = "Send";
+  }
 });
 
 /* --- Ember canvas (hero) --- */
