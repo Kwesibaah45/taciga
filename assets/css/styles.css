@@ -660,6 +660,10 @@ footer.site-foot{position:relative;overflow:hidden;background:var(--cream);color
 .ev-acts{display:grid;gap:10px;justify-items:stretch}
 .ev-empty{color:var(--muted);font-size:18px;padding:30px 0}
 @media (max-width:860px){.ev-card{grid-template-columns:1fr}.ev-card .date{justify-self:start;grid-auto-flow:column;align-items:baseline;gap:8px;padding:10px 16px}.ev-acts{grid-auto-flow:column;justify-content:start}}
+.nav-right{display:flex;align-items:center;gap:6px}
+.nav-social{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#ff0000;transition:color .2s,background .2s,transform .2s}
+.nav-social svg{width:22px;height:22px}
+.nav-social:hover{color:#ff2a2a;background:rgba(255,255,255,.08);transform:scale(1.08);text-decoration:none}
 /* Footer */
 footer{background:var(--mist);color:var(--muted);font-size:12px;line-height:1.4;padding:28px 0 22px}
 footer .wrap{max-width:980px}
